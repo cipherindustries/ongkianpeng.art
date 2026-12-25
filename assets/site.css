@@ -229,7 +229,7 @@ html.fopen,html.fopen body{overflow:hidden}
 .fsvg text{font-family:Geist,system-ui,-apple-system,sans-serif}
 .qlbl{fill:#fff;font-size:18px;letter-spacing:.06em;font-weight:600}
 .qsub{fill:rgba(255,255,255,.62);font-size:13.2px}
-.fnear line{stroke:#fff;stroke-width:1.4}
+.fnear line{stroke:#ff2b1f;stroke-width:1.4}
 .fcast{position:absolute;top:84px;right:24px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 22px/1 Geist,"PingFang TC","Hiragino Sans","Noto Sans TC",system-ui,sans-serif;cursor:pointer}
 .fcast:hover,.fcast:focus-visible{background:#fff;color:#000;outline:none}
 .fw{cursor:pointer}
