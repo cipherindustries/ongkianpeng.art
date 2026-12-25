@@ -64,7 +64,7 @@ ul{padding:0;list-style:none}
 .rbot{display:flex;flex-direction:column;justify-content:flex-end;gap:16px;margin-bottom:-100px;width:fit-content;max-width:100%}
 .hexnote{width:0;min-width:100%;line-height:18px}
 .hexlbl{width:72%;margin-top:24px;color:var(--fg);transition:color .3s}
-.hexwrap{position:relative;width:72%}.hexwrap .lines{width:100%}
+.hexwrap{position:relative;width:72%}.hexwrap .lines{width:100%;z-index:1}
 .num{font-size:90px;line-height:72px;letter-spacing:-.05em;transition:font-weight .4s,fill .3s}
 .zh{transition:font-weight .4s,fill .3s}
 .hname .num{margin-right:.08em}
@@ -220,3 +220,36 @@ ul{padding:0;list-style:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .stack{display:flex;flex-direction:column;gap:12px}
+/* Field view: opened by clicking the home hexagram. Black, with white lines and type. */
+html.fopen,html.fopen body{overflow:hidden}
+.field{position:fixed;inset:0;z-index:100;background:#000;color:#fff;--fg:#fff;--bg:#000;--mu:rgba(255,255,255,.62);--ru:rgba(255,255,255,.25);overflow:hidden}
+.field[hidden]{display:none}
+.fsvg{position:absolute;inset:0;display:block}
+.fgrid .spoke{stroke:rgba(255,255,255,.55);stroke-width:1}
+.fsvg text{font-family:Geist,system-ui,-apple-system,sans-serif}
+.qlbl{fill:#fff;font-size:18px;letter-spacing:.06em;font-weight:600}
+.qsub{fill:rgba(255,255,255,.62);font-size:13.2px}
+.fnear line{stroke:#fff;stroke-width:1.4}
+.fcast{position:absolute;top:84px;right:24px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 22px/1 Geist,"PingFang TC","Hiragino Sans","Noto Sans TC",system-ui,sans-serif;cursor:pointer}
+.fcast:hover,.fcast:focus-visible{background:#fff;color:#000;outline:none}
+.fw{cursor:pointer}
+.fw circle{fill:#fff}
+.fw text{fill:#fff;font-size:15px;font-weight:200}
+.fw:hover text,.fw:focus text,.fw.on text{font-weight:400}
+.fw.on text{font-size:18px;font-style:italic}
+.fw:focus{outline:none}.fw:focus-visible circle{stroke:#fff;stroke-width:6;stroke-opacity:.35}
+.fhex{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fhex .lines{width:100%}
+.fname{margin:0;font-size:14.4px;line-height:18px;letter-spacing:.06em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.fclose{position:absolute;top:24px;right:24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 30px/1 Geist,system-ui,sans-serif;cursor:pointer;padding:0}
+.fclose:hover,.fclose:focus-visible{background:#fff;color:#000;outline:none}
+.fnote{position:absolute;left:24px;bottom:24px;max-width:340px;margin:0;font-size:14.4px;line-height:19.2px;color:rgba(255,255,255,.62)}
+.ftip{position:absolute;width:260px;padding:20px 14px;border:1px solid #fff;background:#000;pointer-events:none;z-index:2}
+.ftip[hidden]{display:none}
+.ftip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:40px}
+.ftip img[hidden]{display:none}
+.ftip p{margin:0;font-size:15.6px;line-height:21.6px}
+#hex button{cursor:zoom-in}
+@media (max-width:760px){.fw text{font-size:13px}.fw.on text{font-size:15.6px}.qlbl{font-size:15px}.qsub{display:none}.fnote{right:24px;max-width:none}}
+.field .lines button:hover span::before,.field .lines button:hover span::after,.field .lines button:focus-visible span::before,.field .lines button:focus-visible span::after{background:var(--fg)}
+.field .lines button:hover span,.field .lines button:focus-visible span{opacity:.55}
