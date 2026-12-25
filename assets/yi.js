@@ -141,7 +141,22 @@
       blocks.push({ x1: cx - size / 2 - 10, x2: cx + size / 2 + 10, y1: cy - size / 2 - 10, y2: cy + size / 2 + 34 }); // the hexagram and its name
       blocks.push({ x1: W - 88, x2: W, y1: 0, y2: 148 }); // close and cast buttons
       var lg = mk('g', { 'class': 'fnear' }, svg);
+      var ag = mk('g', { 'class': 'farcs' }, svg); // arcs to works that share a tag, drawn on rollover
       var wg = mk('g', { 'class': 'fworks' }, svg);
+      // Arcs from the work under the pointer to every work that shares at least one of its tags.
+      // Each arc bows away from the centre, so arcs read as a ring rather than crossing the hexagram.
+      function arcs(p) {
+        while (ag.firstChild) ag.removeChild(ag.firstChild);
+        var mine = p.w.tg || []; if (!mine.length) return;
+        pts.forEach(function (q) {
+          if (q === p || !(q.w.tg || []).some(function (t) { return mine.indexOf(t) >= 0; })) return;
+          var mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var nx = -dy / d, ny = dx / d, k = d * 0.25;
+          if ((mx + nx - cx) * (mx + nx - cx) + (my + ny - cy) * (my + ny - cy) < (mx - cx) * (mx - cx) + (my - cy) * (my - cy)) { nx = -nx; ny = -ny; }
+          mk('path', { d: 'M' + p.x + ' ' + p.y + 'Q' + (mx + nx * k) + ' ' + (my + ny * k) + ' ' + q.x + ' ' + q.y }, ag);
+        });
+      }
+      function noArcs() { while (ag.firstChild) ag.removeChild(ag.firstChild); }
       function spot(p, i) {
         var m = Math.sqrt(p.x * p.x + p.y * p.y), ang = m > 0.001 ? Math.atan2(p.y, p.x) : (i * 2.399963) % (2 * Math.PI);
         var r = hexR + 22 + (R * 0.95 - hexR - 22) * Math.pow(Math.min(1, m), 0.6);
@@ -150,21 +165,26 @@
       pts = data.map(function (w, i) {
         // Distance from the centre grows with how strongly the answers lean one way; balanced works stay close to the hexagram.
         var q = spot(place(w), i), x = q.x, y = q.y;
-        // A work on the hexagram as it stands now gets the line, and its title is set larger and in italic.
-        var on = !!el._bits && w.bits.join('') === el._bits.join(''), ts = on ? TS * 1.2 : TS;
+        // A work on the hexagram as it stands now gets the line, an italic title and a red box.
+        var on = !!el._bits && w.bits.join('') === el._bits.join(''), ts = TS;
         var a = mk('a', { href: w.url, 'class': 'fw' + (on ? ' on' : '') }, wg);
-        var c = mk('circle', { r: 3.5 }, a), t = mk('text', {}, a);
+        var r = mk('rect', { rx: 6, ry: 6 }, a), c = mk('circle', { r: 3.5 }, a), t = mk('text', {}, a);
         t.textContent = w.title;
-        return { x: x, y: y, w: w, i: i, a: a, c: c, t: t, left: x < cx - 4, on: on, ts: ts, tw: tw(t, ts) };
+        return { x: x, y: y, w: w, i: i, a: a, r: r, c: c, t: t, left: x < cx - 4, on: on, ts: ts, tw: tw(t, ts) };
       });
       // Keep titles from overlapping each other, the axis labels, the hexagram and the screen edge.
-      function box(p) {
-        var w = p.tw * 1.08; // room for the heavier weight on rollover
-        var x1 = p.left ? p.x - 10 - w : p.x - 6, x2 = p.left ? p.x + 6 : p.x + 10 + w;
-        var ts = p.ts || TS;
-        return { x1: x1 - 3, x2: x2 + 3, y1: p.y - ts * 0.75 - 3, y2: p.y + ts * 0.45 + 3 };
+      // Each title sits in a rounded box beside its point. OFF is the gap from point to text, PX and PY the box padding.
+      var OFF = small ? 12 : 16, PX = small ? 6 : 8, PY = small ? 4 : 6, M = small ? 3 : 4;
+      function frame(p) {
+        var w = p.tw * 1.08 + PX * 2, ts = p.ts || TS; // room for the heavier weight on rollover
+        var x1 = p.left ? p.x - OFF + PX - w : p.x + OFF - PX;
+        return { x: x1, y: p.y - ts * 0.5 - PY, w: w, h: ts + PY * 2 };
       }
-      for (var it = 0; it < 400; it++) {
+      function box(p) { // the box and its point, with a margin, so no two boxes touch
+        var f = frame(p);
+        return { x1: Math.min(f.x, p.x - 5) - M, x2: Math.max(f.x + f.w, p.x + 5) + M, y1: f.y - M, y2: f.y + f.h + M };
+      }
+      for (var it = 0; it < 1500; it++) {
         var moved = false;
         for (var i1 = 0; i1 < pts.length; i1++) {
           var A = box(pts[i1]);
@@ -192,13 +212,36 @@
         }
         if (!moved) break;
       }
+      // Where the screen is too tight for that to settle (on a phone), set any box that still touches another
+      // in the nearest free place above or below, on either side of its point.
+      var placed = [];
+      function free(B) {
+        if (B.x1 < 12 || B.x2 > W - 12 || B.y1 < 12 || B.y2 > H - 12) return false;
+        for (var q = 0; q < placed.length; q++) if (hit(B, placed[q])) return false;
+        for (var k2 = 0; k2 < blocks.length; k2++) if (hit(B, blocks[k2])) return false;
+        return true;
+      }
+      pts.forEach(function (p) {
+        var y0 = p.y, l0 = p.left, done = free(box(p));
+        for (var d = 2; !done && d < H; d += 2) {
+          for (var sgn = -1; sgn <= 1 && !done; sgn += 2) {
+            p.y = y0 + sgn * d;
+            for (var side = 0; side < 2 && !done; side++) { p.left = side ? !l0 : l0; done = free(box(p)); }
+          }
+        }
+        if (!done) { p.y = y0; p.left = l0; }
+        placed.push(box(p));
+      });
       pts.forEach(function (p) {
         p.c.setAttribute('cx', p.x); p.c.setAttribute('cy', p.y);
-        p.t.setAttribute('x', p.x + (p.left ? -10 : 10)); p.t.setAttribute('y', p.y + (p.ts || TS) * 0.35);
+        var f = frame(p);
+        p.r.setAttribute('x', f.x); p.r.setAttribute('y', f.y); p.r.setAttribute('width', f.w); p.r.setAttribute('height', f.h);
+        p.t.setAttribute('x', p.x + (p.left ? -OFF : OFF)); p.t.setAttribute('y', p.y + (p.ts || TS) * 0.35);
         p.t.setAttribute('text-anchor', p.left ? 'end' : 'start');
-        p.a.addEventListener('mouseenter', function () { showTip(p); });
-        p.a.addEventListener('focus', function () { showTip(p); });
-        p.a.addEventListener('mouseleave', hideTip); p.a.addEventListener('blur', hideTip);
+        p.a.addEventListener('mouseenter', function () { showTip(p); arcs(p); });
+        p.a.addEventListener('focus', function () { showTip(p); arcs(p); });
+        p.a.addEventListener('mouseleave', function () { hideTip(); noArcs(); });
+        p.a.addEventListener('blur', function () { hideTip(); noArcs(); });
       });
       hexEl.style.left = (cx - size / 2) + 'px'; hexEl.style.top = (cy - size / 2) + 'px'; hexEl.style.width = size + 'px';
       // A line from the centre to each work placed on the hexagram as it stands now. No such work, no line.
