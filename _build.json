@@ -1,262 +1,262 @@
 {
-  "builtAt": "2026-12-25T04:12:39.219Z",
+  "builtAt": "2026-12-25T12:39:44.178Z",
   "works": 14,
   "model": "Sustainable Web Design v4, 0.3 kWh/GB, 494 g/kWh, first visit, gzip",
   "pages": [
     {
       "page": "/",
-      "kb": 221.7,
-      "gramsCO2e": 0.0329
+      "kb": 226.4,
+      "gramsCO2e": 0.0336
     },
     {
       "page": "/works/",
-      "kb": 37,
-      "gramsCO2e": 0.0055
+      "kb": 37.7,
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/wet-wide-world/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/expanded-cinema/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.4,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/speculative/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.4,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/anthropocene/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.4,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/sea-level-rise/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.4,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/climate-change/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.4,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/ai-art/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/singapore/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/cosmic/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/waves/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/i-ching/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/divination/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/cosmotechnics/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/generative-art/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/hydrological/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/geo-engineering/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/kinetic/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/installation/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/water/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/phenomenology/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/nature/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/kinetic-sculpture/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/vr/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/machinima/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/sublime/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/ai/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/sound/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/rain/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/light/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/immersive-environment/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/data-visualisation/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/tags/wearable/",
-      "kb": 36.6,
-      "gramsCO2e": 0.0054
+      "kb": 37.3,
+      "gramsCO2e": 0.0055
     },
     {
       "page": "/works/water-remembers/",
-      "kb": 473,
-      "gramsCO2e": 0.0701
+      "kb": 473.7,
+      "gramsCO2e": 0.0702
     },
     {
       "page": "/works/disaster-free/",
-      "kb": 497.1,
-      "gramsCO2e": 0.0737
+      "kb": 497.8,
+      "gramsCO2e": 0.0738
     },
     {
       "page": "/works/afterglow/",
-      "kb": 467.4,
-      "gramsCO2e": 0.0693
+      "kb": 468.1,
+      "gramsCO2e": 0.0694
     },
     {
       "page": "/works/cloud-scripts/",
-      "kb": 368,
-      "gramsCO2e": 0.0545
+      "kb": 368.7,
+      "gramsCO2e": 0.0546
     },
     {
       "page": "/works/sky-river/",
-      "kb": 225.7,
-      "gramsCO2e": 0.0335
+      "kb": 226.4,
+      "gramsCO2e": 0.0336
     },
     {
       "page": "/works/interference-studies/",
-      "kb": 92.7,
-      "gramsCO2e": 0.0137
+      "kb": 93.4,
+      "gramsCO2e": 0.0138
     },
     {
       "page": "/works/viscous-sea/",
-      "kb": 570.8,
-      "gramsCO2e": 0.0846
+      "kb": 571.5,
+      "gramsCO2e": 0.0847
     },
     {
       "page": "/works/accidental-utopia/",
-      "kb": 402.9,
-      "gramsCO2e": 0.0597
+      "kb": 403.6,
+      "gramsCO2e": 0.0598
     },
     {
       "page": "/works/fragmented-dreams/",
-      "kb": 624.8,
-      "gramsCO2e": 0.0926
+      "kb": 625.5,
+      "gramsCO2e": 0.0927
     },
     {
       "page": "/works/too-far-too-near/",
-      "kb": 646.8,
-      "gramsCO2e": 0.0959
+      "kb": 647.5,
+      "gramsCO2e": 0.096
     },
     {
       "page": "/works/rescue-operations/",
-      "kb": 720,
-      "gramsCO2e": 0.1067
+      "kb": 720.6,
+      "gramsCO2e": 0.1068
     },
     {
       "page": "/works/coronado/",
-      "kb": 459.2,
-      "gramsCO2e": 0.0681
+      "kb": 459.9,
+      "gramsCO2e": 0.0682
     },
     {
       "page": "/works/rainscapes/",
-      "kb": 121.2,
-      "gramsCO2e": 0.018
+      "kb": 121.9,
+      "gramsCO2e": 0.0181
     },
     {
       "page": "/works/objects-for-our-sick-planet/",
-      "kb": 256.1,
-      "gramsCO2e": 0.038
+      "kb": 256.8,
+      "gramsCO2e": 0.0381
     },
     {
       "page": "/news/",
-      "kb": 39.6,
-      "gramsCO2e": 0.0059
+      "kb": 40.3,
+      "gramsCO2e": 0.006
     },
     {
       "page": "/about/",
-      "kb": 36.1,
-      "gramsCO2e": 0.0053
+      "kb": 36.8,
+      "gramsCO2e": 0.0054
     },
     {
       "page": "/contact/",
-      "kb": 36.7,
-      "gramsCO2e": 0.0054
+      "kb": 37.5,
+      "gramsCO2e": 0.0056
     }
   ]
 }

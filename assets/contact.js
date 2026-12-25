@@ -44,8 +44,10 @@
 
     btn.disabled = true;
     say('Sending…');
-    var data = { name: name, email: email, message: message, subject: subject, replyto: email, _replyto: email, _subject: subject, _captcha: 'false' };
-    if (key) data.access_key = key;
+    // Web3Forms (a key is set) reads subject, from_name and replyto; other services read the underscore fields.
+    var data = key
+      ? { access_key: key, name: name, email: email, message: message, subject: subject, from_name: name, replyto: email, botcheck: '' }
+      : { name: name, email: email, message: message, subject: subject, replyto: email, _replyto: email, _subject: subject, _captcha: 'false' };
     fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Sent. Thank you, I’ll reply to ' + email.replace(/[<>&"]/g, '') + '.'); })
       .catch(function () { say('This didn’t send.' + (to ? ' You can write to ' + mailLink() + ' instead.' : ' Please try again later.')); })
