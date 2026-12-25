@@ -9,7 +9,7 @@ a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 h1,h2,h3,p,dl,dd,ul{margin:0}
 ul{padding:0;list-style:none}
-.wrap{max-width:1280px;margin:0 auto;padding:35px}
+.wrap{padding:35px clamp(20px,3vw,56px)}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:10px}
 .g8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .lbl{font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
@@ -39,6 +39,8 @@ ul{padding:0;list-style:none}
 
 /* home */
 .hero{position:relative;margin-top:40px;padding:70px 0 120px;row-gap:50px;align-items:stretch}
+/* Home: the hexagram fills the first screen, so the works list heading sits just above the bottom edge. 265px = space above the hero, the gap below it and the heading row. align-content keeps the reading lined up with the hexagram as the area grows. */
+@media (min-width:761px){.hero{min-height:calc(100vh - 265px);min-height:calc(100svh - 265px);align-content:center}}
 .hexbox{grid-row:1;align-self:center;margin-bottom:-100px;justify-self:center;grid-column:1/span 5;width:65%;display:flex;flex-direction:column;align-items:center}
 .lines{position:relative;width:72%;aspect-ratio:11/10.4;display:grid;grid-template-rows:1fr .88fr 1fr .88fr 1fr .88fr 1fr .88fr 1fr .88fr 1fr}
 .lines button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;margin:-6px 0;padding:6px 0}
