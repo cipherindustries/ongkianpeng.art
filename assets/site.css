@@ -88,7 +88,8 @@ ul{padding:0;list-style:none}
 /* 64 */
 .title{font-weight:300;font-size:72px;line-height:72px;letter-spacing:-.04em}
 .cells{margin-top:120px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
-.cell{min-height:132px;padding:12px;border:1px solid var(--ru);display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:15px;color:var(--mu)}
+@media (max-width:1100px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}} /* cells stay square; 4 across on narrow screens so titles still fit */
+.cell{aspect-ratio:1/1;min-height:0;overflow:hidden;padding:12px;border:1px solid var(--ru);display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:15px;color:var(--mu)}
 .cell .t{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .cell.has{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .cell.has .mk{color:var(--bg)}
