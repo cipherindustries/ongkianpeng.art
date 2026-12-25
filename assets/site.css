@@ -230,13 +230,15 @@ html.fopen,html.fopen body{overflow:hidden}
 .qlbl{fill:#fff;font-size:18px;letter-spacing:.06em;font-weight:600}
 .qsub{fill:rgba(255,255,255,.62);font-size:13.2px}
 .fnear line{stroke:#ff2b1f;stroke-width:1.4}
+.farcs path{fill:none;stroke:#fff;stroke-width:1;stroke-opacity:.7;pointer-events:none}
 .fcast{position:absolute;top:84px;right:24px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 22px/1 Geist,"PingFang TC","Hiragino Sans","Noto Sans TC",system-ui,sans-serif;cursor:pointer}
 .fcast:hover,.fcast:focus-visible{background:#fff;color:#000;outline:none}
 .fw{cursor:pointer}
 .fw circle{fill:#fff}
 .fw text{fill:#fff;font-size:15px;font-weight:200}
 .fw:hover text,.fw:focus text,.fw.on text{font-weight:400}
-.fw.on text{font-size:18px;font-style:italic}
+.fw.on text{font-style:italic}
+.fw rect{fill:none;stroke:#fff;stroke-width:1;pointer-events:all}.fw.on rect{stroke:#ff2b1f}
 .fw:focus{outline:none}.fw:focus-visible circle{stroke:#fff;stroke-width:6;stroke-opacity:.35}
 .fhex{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fhex .lines{width:100%}
@@ -244,13 +246,13 @@ html.fopen,html.fopen body{overflow:hidden}
 .fclose{position:absolute;top:24px;right:24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 30px/1 Geist,system-ui,sans-serif;cursor:pointer;padding:0}
 .fclose:hover,.fclose:focus-visible{background:#fff;color:#000;outline:none}
 .fnote{position:absolute;left:24px;bottom:24px;max-width:340px;margin:0;font-size:14.4px;line-height:19.2px;color:rgba(255,255,255,.62)}
-.ftip{position:absolute;width:260px;padding:20px 14px;border:1px solid #fff;background:#000;pointer-events:none;z-index:2}
+.ftip{position:absolute;width:260px;padding:20px 14px;border:1px solid #fff;border-radius:6px;background:#000;pointer-events:none;z-index:2}
 .ftip[hidden]{display:none}
 .ftip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:40px}
 .ftip img[hidden]{display:none}
 .ftip p{margin:0;font-size:15.6px;line-height:21.6px}
 /* Home hexagram: a circle with a plus as the pointer, drawn in CSS as inline SVG: red strokes, no fill, zoom-in as fallback. */
 #hex button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ff2b1f' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M16 9v14M9 16h14'/%3E%3C/g%3E%3C/svg%3E") 16 16,zoom-in}
-@media (max-width:760px){.fw text{font-size:13px}.fw.on text{font-size:15.6px}.qlbl{font-size:15px}.qsub{display:none}.fnote{right:24px;max-width:none}}
+@media (max-width:760px){.fw text{font-size:13px}.qlbl{font-size:15px}.qsub{display:none}.fnote{right:24px;max-width:none}}
 .field .lines button:hover span::before,.field .lines button:hover span::after,.field .lines button:focus-visible span::before,.field .lines button:focus-visible span::after{background:var(--fg)}
 .field .lines button:hover span,.field .lines button:focus-visible span{opacity:.55}
