@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-26T02:35:23.973Z",
+  "builtAt": "2026-12-26T11:39:35.620Z",
   "works": 14,
   "model": "Sustainable Web Design v4, 0.3 kWh/GB, 494 g/kWh, first visit, gzip",
   "pages": [
@@ -91,22 +91,22 @@
     {
       "page": "/tags/geo-engineering/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/kinetic/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/installation/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/water/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/phenomenology/",
@@ -116,7 +116,7 @@
     {
       "page": "/tags/nature/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/kinetic-sculpture/",
@@ -125,13 +125,13 @@
     },
     {
       "page": "/tags/vr/",
-      "kb": 38.2,
+      "kb": 38.1,
       "gramsCO2e": 0.0057
     },
     {
       "page": "/tags/machinima/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/sublime/",
@@ -161,7 +161,7 @@
     {
       "page": "/tags/immersive-environment/",
       "kb": 38.1,
-      "gramsCO2e": 0.0057
+      "gramsCO2e": 0.0056
     },
     {
       "page": "/tags/data-visualisation/",
@@ -185,17 +185,17 @@
     },
     {
       "page": "/works/afterglow/",
-      "kb": 469.2,
+      "kb": 469.1,
       "gramsCO2e": 0.0695
     },
     {
       "page": "/works/cloud-scripts/",
-      "kb": 369.8,
+      "kb": 369.7,
       "gramsCO2e": 0.0548
     },
     {
       "page": "/works/sky-river/",
-      "kb": 227.5,
+      "kb": 227.4,
       "gramsCO2e": 0.0337
     },
     {
@@ -216,11 +216,11 @@
     {
       "page": "/works/fragmented-dreams/",
       "kb": 626.5,
-      "gramsCO2e": 0.0929
+      "gramsCO2e": 0.0928
     },
     {
       "page": "/works/too-far-too-near/",
-      "kb": 648.6,
+      "kb": 648.5,
       "gramsCO2e": 0.0961
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "page": "/works/coronado/",
-      "kb": 461,
+      "kb": 460.9,
       "gramsCO2e": 0.0683
     },
     {
@@ -240,7 +240,7 @@
     },
     {
       "page": "/works/objects-for-our-sick-planet/",
-      "kb": 257.9,
+      "kb": 257.8,
       "gramsCO2e": 0.0382
     },
     {
