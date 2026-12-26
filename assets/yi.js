@@ -84,7 +84,7 @@
       el.innerHTML = '<button type="button" class="fclose" aria-label="Close">×</button>' +
         '<button type="button" class="fcast" aria-label="Cast with three coins" lang="zh-Hant">卜</button>' +
         '<p class="fnote">Each work sits nearer the questions it answers yang. A line in transition pulls half way. Tap a line of the hexagram to change it.</p>' +
-        '<div class="fhex"><div class="lines flines"></div><p class="fname"></p></div><div class="ftip" hidden><img alt=""><p></p></div>';
+        '<div class="fhex"><div class="lines flines"></div><p class="fname"></p></div><div class="ftip" hidden><img alt=""><p></p><ul class="ftags" hidden></ul></div>';
       svg = mk('svg', { 'class': 'fsvg', 'aria-hidden': 'true' });
       el.insertBefore(svg, el.firstChild);
       hexEl = el.querySelector('.fhex'); tip = el.querySelector('.ftip'); nameEl = el.querySelector('.fname');
@@ -143,18 +143,35 @@
       var lg = mk('g', { 'class': 'fnear' }, svg);
       var ag = mk('g', { 'class': 'farcs' }, svg); // arcs to works that share a tag, drawn on rollover
       var wg = mk('g', { 'class': 'fworks' }, svg);
-      // Arcs from the work under the pointer to every work that shares at least one of its tags.
-      // Each arc bows away from the centre, so arcs read as a ring rather than crossing the hexagram.
+      // Arcs from the work under the pointer to every work that shares one of its tags: one arc per shared tag,
+      // each tag with its own dash pattern, listed in the rollover box. Arcs bow away from the centre.
+      var DASH = ['', '7 4', '1.5 3.5', '12 4 2 4', '3 3', '16 6', '5 2 1 2'];
       function arcs(p) {
         while (ag.firstChild) ag.removeChild(ag.firstChild);
-        var mine = p.w.tg || []; if (!mine.length) return;
+        var mine = p.w.tg || [], used = [];
         pts.forEach(function (q) {
-          if (q === p || !(q.w.tg || []).some(function (t) { return mine.indexOf(t) >= 0; })) return;
+          if (q === p) return;
+          var shared = mine.filter(function (t) { return (q.w.tg || []).indexOf(t) >= 0; });
+          if (!shared.length) return;
           var mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          var nx = -dy / d, ny = dx / d, k = d * 0.25;
+          var nx = -dy / d, ny = dx / d;
           if ((mx + nx - cx) * (mx + nx - cx) + (my + ny - cy) * (my + ny - cy) < (mx - cx) * (mx - cx) + (my - cy) * (my - cy)) { nx = -nx; ny = -ny; }
-          mk('path', { d: 'M' + p.x + ' ' + p.y + 'Q' + (mx + nx * k) + ' ' + (my + ny * k) + ' ' + q.x + ' ' + q.y }, ag);
+          shared.forEach(function (t, j) {
+            var ti = mine.indexOf(t), k = d * (0.18 + 0.08 * j); // each further shared tag bows a little wider
+            if (used.indexOf(ti) < 0) used.push(ti);
+            var a = { d: 'M' + p.x + ' ' + p.y + 'Q' + (mx + nx * k) + ' ' + (my + ny * k) + ' ' + q.x + ' ' + q.y };
+            if (DASH[ti % DASH.length]) a['stroke-dasharray'] = DASH[ti % DASH.length];
+            mk('path', a, ag);
+          });
         });
+        // The key: each tag that drew an arc, with its line, in the rollover box.
+        var key = tip.querySelector('.ftags');
+        key.innerHTML = used.sort(function (a, b) { return a - b; }).map(function (ti) {
+          var dash = DASH[ti % DASH.length];
+          return '<li><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/></svg>' +
+            String(mine[ti]).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</li>';
+        }).join('');
+        key.hidden = !used.length;
       }
       function noArcs() { while (ag.firstChild) ag.removeChild(ag.firstChild); }
       function spot(p, i) {
@@ -238,8 +255,8 @@
         p.r.setAttribute('x', f.x); p.r.setAttribute('y', f.y); p.r.setAttribute('width', f.w); p.r.setAttribute('height', f.h);
         p.t.setAttribute('x', p.x + (p.left ? -OFF : OFF)); p.t.setAttribute('y', p.y + (p.ts || TS) * 0.35);
         p.t.setAttribute('text-anchor', p.left ? 'end' : 'start');
-        p.a.addEventListener('mouseenter', function () { showTip(p); arcs(p); });
-        p.a.addEventListener('focus', function () { showTip(p); arcs(p); });
+        p.a.addEventListener('mouseenter', function () { arcs(p); showTip(p); });
+        p.a.addEventListener('focus', function () { arcs(p); showTip(p); });
         p.a.addEventListener('mouseleave', function () { hideTip(); noArcs(); });
         p.a.addEventListener('blur', function () { hideTip(); noArcs(); });
       });
@@ -248,7 +265,7 @@
       pts.forEach(function (q) { if (q.on) mk('line', { x1: cx, y1: cy, x2: q.x, y2: q.y }, lg); });
     }
     function showTip(p) {
-      var w = p.w; if (!w.th && !w.sum) return;
+      var w = p.w; if (!w.th && !w.sum && tip.querySelector('.ftags').hidden) return;
       var img = tip.querySelector('img'), txt = tip.querySelector('p');
       if (w.th) { img.src = w.th; img.hidden = false; } else img.hidden = true;
       txt.textContent = w.sum || '';
