@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-26T02:18:43.830Z",
+  "builtAt": "2026-12-26T02:35:23.973Z",
   "works": 14,
   "model": "Sustainable Web Design v4, 0.3 kWh/GB, 494 g/kWh, first visit, gzip",
   "pages": [
@@ -180,22 +180,22 @@
     },
     {
       "page": "/works/disaster-free/",
-      "kb": 498.8,
+      "kb": 498.9,
       "gramsCO2e": 0.0739
     },
     {
       "page": "/works/afterglow/",
-      "kb": 469.1,
+      "kb": 469.2,
       "gramsCO2e": 0.0695
     },
     {
       "page": "/works/cloud-scripts/",
-      "kb": 369.7,
+      "kb": 369.8,
       "gramsCO2e": 0.0548
     },
     {
       "page": "/works/sky-river/",
-      "kb": 227.4,
+      "kb": 227.5,
       "gramsCO2e": 0.0337
     },
     {
@@ -216,21 +216,21 @@
     {
       "page": "/works/fragmented-dreams/",
       "kb": 626.5,
-      "gramsCO2e": 0.0928
+      "gramsCO2e": 0.0929
     },
     {
       "page": "/works/too-far-too-near/",
-      "kb": 648.5,
+      "kb": 648.6,
       "gramsCO2e": 0.0961
     },
     {
       "page": "/works/rescue-operations/",
       "kb": 721.7,
-      "gramsCO2e": 0.1069
+      "gramsCO2e": 0.107
     },
     {
       "page": "/works/coronado/",
-      "kb": 460.9,
+      "kb": 461,
       "gramsCO2e": 0.0683
     },
     {
@@ -240,7 +240,7 @@
     },
     {
       "page": "/works/objects-for-our-sick-planet/",
-      "kb": 257.8,
+      "kb": 257.9,
       "gramsCO2e": 0.0382
     },
     {
