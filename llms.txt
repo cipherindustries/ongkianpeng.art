@@ -1,0 +1,32 @@
+# Ong Kian Peng / 王建斌
+
+> Ong Kian Peng is an artist whose work is situated at the intersection of art, computational culture, and ecology. His research focuses on the imperceptibility of Climate Change, exploring immersive and synaesthetic ways of connecting our consciousness to the impending ecological disaster.
+
+Ong Kian Peng / 王建斌 works at Nanyang Technological University.
+
+## Works
+
+- [Where the Water Remembers](https://ongkianpeng.art/works/water-remembers/): Speculation and Tracing of Bangkok's water future through an actual temple and fictional monk (AI Generated Film, Bangkok Art Biennale 2026, 2026)
+- [Disaster Free](https://ongkianpeng.art/works/disaster-free/): Speculating the future of Singapore's flood future from an ordinary perspective (AI generated film, Spirits of Maritime Crossing, Venice Biennale 2026, 2024)
+- [Afterglow](https://ongkianpeng.art/works/afterglow/): Divination through cosmic waves (CRT TV, camera, LLM, NTU Center for Contemporary Arts , 2025)
+- [Cloud Scripts](https://ongkianpeng.art/works/cloud-scripts/): Exploring the relationship between humans, technology, and the spiritual through Daoist cloud seals and asemic writing. (Custom Trained AI model, Pen Plotter, Stepper Motors, Aluminium Profile, Lumen Prize 2025, 2024-present)
+- [Sky River 《天河》](https://ongkianpeng.art/works/sky-river/): A conversation between the present and future about our water future (3D Animation, Fog, Laser, ShanghArt Gallery Singapore, 2023)
+- [Interference Studies](https://ongkianpeng.art/works/interference-studies/): A kinetic water installation inspired by Ma Yuan's 水圖 paintings. (Microcontroller, Solenoid Motors, Water, Light, Points Center for Contemporary Art, China, 2023)
+- [The Viscous Sea](https://ongkianpeng.art/works/viscous-sea/): The Viscous Sea is a six-channel film installation that explores the Dead Sea as a site of ecological disaster. (Singapore Biennale 2022, 2022)
+- [Accidental Utopia](https://ongkianpeng.art/works/accidental-utopia/): A speculative climate VR experience of a more-than-human future (VR, Machinima, Ars Electronica 2024, 2024)
+- [Fragmented Dreams](https://ongkianpeng.art/works/fragmented-dreams/): Fragmented Dreams is a VR artwork that explores the impacts of climate change by immersing viewers in an alternate reality (unreal game engine, 3D models, National Gallery Singapore, 2020)
+- [Too Far, Too Near](https://ongkianpeng.art/works/too-far-too-near/): Revisiting the causal relationship between humans and nature through the landscape of Greenland (President's Young Talents Award, 2015)
+- [Rescue Operations](https://ongkianpeng.art/works/rescue-operations/): Rescue Operation(s) tells the story of the next fifty years of melting ice, and never tells it the same way twice. (AI, Thermal Blanket, Unreal Game Engine, ArtScience Museum, 2020)
+- [Coronado](https://ongkianpeng.art/works/coronado/) (servo motors, robotic claws, microcontroller, metal beads, FILE Festival 2012, 2013)
+- [Rainscapes Imagined](https://ongkianpeng.art/works/rainscapes/): Rainscapes Imagined is a 16-channel sound installation that recreates rain without a drop of water (Surface Transducers, Custom Software, Electronics, Light, New Wight Gallery, Los Angeles, USA, 2013)
+- [Flood Helmet](https://ongkianpeng.art/works/objects-for-our-sick-planet/): Visualising predicted sea level rise through embodied sensing (acrylic, water solenoid, GPS sensor, mobile computer, coloured water, Japan Media Arts Festival, 2011)
+
+## Pages
+
+- [About](https://ongkianpeng.art/about/)
+- [Contact](https://ongkianpeng.art/contact/)
+
+## Elsewhere
+
+- https://www.instagram.com/voidness__/
+- https://www.linkedin.com/in/ongkianpeng/

@@ -15,6 +15,7 @@ ul{padding:0;list-style:none}
 .lbl{font-size:14.4px;line-height:19.2px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .mu{color:var(--mu)}
 .sm{font-size:15.6px;line-height:21.6px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:35px;top:10px}
 
 /* header */
@@ -26,6 +27,20 @@ ul{padding:0;list-style:none}
 .brand span:last-child{font-size:23.4px;line-height:var(--h);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .nav{grid-column:7/span 6;display:flex;gap:30px;justify-content:flex-end;flex-wrap:wrap;font-weight:400;font-size:23.4px;line-height:31.2px}
 .nav [aria-current]{text-decoration:underline;text-underline-offset:3px}
+/* Menu button, phones only: three lines (the trigram heaven), drawn in CSS, that turn into a cross when open */
+.menu{display:none}
+@media (max-width:760px){
+  .top.js{display:flex;justify-content:space-between;align-items:center;position:relative}
+  .top.js .menu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;box-sizing:border-box;border:1px solid var(--fg);border-radius:6px;background:none;color:var(--fg);cursor:pointer}
+  .menu i{display:block;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s}
+  .top.open .menu i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .top.open .menu i:nth-child(2){opacity:0}
+  .top.open .menu i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .top.js .nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:20;flex-direction:column;gap:0;background:var(--bg);border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+  .top.js.open .nav{display:flex}
+  .top.js .nav a{padding:14px 0;font-size:26.4px;line-height:31.2px;border-bottom:1px solid var(--ru)}
+  .top.js .nav a:last-child{border-bottom:0}
+}
 
 /* hexagram marks, drawn in CSS */
 .mk{display:inline-grid;grid-template-rows:repeat(11,minmax(0,1fr));width:33px;aspect-ratio:1/1;flex:none}
