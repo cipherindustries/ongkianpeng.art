@@ -253,7 +253,7 @@ html.fopen,html.fopen body{overflow:hidden}
 .fw text{fill:#fff;font-size:15px;font-weight:200}
 .fw:hover text,.fw:focus text,.fw.on text{font-weight:400}
 .fw.on text{font-style:italic}
-.fw rect{fill:none;stroke:#fff;stroke-width:1;pointer-events:all}.fw.on rect{stroke:#ff2b1f}
+.fw rect{fill:#000;stroke:#fff;stroke-width:1;pointer-events:all}.fw.on rect{stroke:#ff2b1f}
 .fw:focus{outline:none}.fw:focus-visible circle{stroke:#fff;stroke-width:6;stroke-opacity:.35}
 .fhex{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fhex .lines{width:100%}
