@@ -1,18 +1,30 @@
 # Ong Kian Peng
 
-> Ong Kian Peng is an artist whose work is situated at the intersection of art, computational culture, and ecology. His research focuses on the imperceptibility of Climate Change, exploring immersive and synaesthetic ways of connecting our consciousness to the impending ecological disaster.
+> Ong Kian Peng is a Singapore media artist whose work is situated at the intersection of art, technology, computational culture, and ecology.
 
 Ong Kian Peng works at Nanyang Technological University.
+
+## Awards
+
+- Common Ground Emerging Scholar Award, 11th International Conference on Communication & Media Studies (2026)
+- Best Art Paper, Siggraph Asia 2026, Art Papers Program (2026)
+- Arte Laguna Special Prize - PROMPT MAGAZINE, Arte Laguna Prize 2026 (2026)
+- Arte Laguna Special Prize - GALLERY STUDIO 76, Arte Laguna Prize 2026 (2026)
+- Special Prize - Mamam Museum, Arte Laguna Prize 2025 (2025)
+- Finalist, Lumen Prize 2025, Literature & Poetry Award Category (2025)
+- Finalist, Re:humanism Art Prize 2025 (2025)
+- Finalist, Arte Laguna Prize 2024, Sculpture and Installation (2024)
+- Grand Prize, President's Young Talents (2015)
 
 ## Works
 
 - [Where the Water Remembers](https://ongkianpeng.art/works/water-remembers/): Speculation and Tracing of Bangkok's water future through an actual temple and fictional monk (AI Generated Film, Bangkok Art Biennale 2026, 2026)
-- [Disaster Free](https://ongkianpeng.art/works/disaster-free/): Speculating the future of Singapore's flood future from an ordinary perspective (AI generated film, Spirits of Maritime Crossing, Venice Biennale 2026, 2024)
+- [Disaster Free](https://ongkianpeng.art/works/disaster-free/): Speculating the future of Singapore's water future from an ordinary perspective (AI generated film, Spirits of Maritime Crossing, Venice Biennale 2026, 2024)
 - [Afterglow](https://ongkianpeng.art/works/afterglow/): Divination through cosmic waves (CRT TV, camera, LLM, NTU Center for Contemporary Arts , 2025)
 - [Cloud Scripts](https://ongkianpeng.art/works/cloud-scripts/): Exploring the relationship between humans, technology, and the spiritual through Daoist cloud seals and asemic writing. (Custom Trained AI model, Pen Plotter, Stepper Motors, Aluminium Profile, Lumen Prize 2025, 2024-present)
-- [Sky River 《天河》](https://ongkianpeng.art/works/sky-river/): A conversation between the present and future about our water future (3D Animation, Fog, Laser, ShanghArt Gallery Singapore, 2023)
-- [Interference Studies](https://ongkianpeng.art/works/interference-studies/): A kinetic water installation inspired by Ma Yuan's 水圖 paintings. (Microcontroller, Solenoid Motors, Water, Light, Points Center for Contemporary Art, China, 2023)
+- [Sky River 《天河》](https://ongkianpeng.art/works/sky-river/): A conversation between the present and future of our hydrological future. (3D Animation, Fog, Laser, ShanghArt Gallery Singapore, 2023)
 - [The Viscous Sea](https://ongkianpeng.art/works/viscous-sea/): The Viscous Sea is a six-channel film installation that explores the Dead Sea as a site of ecological disaster. (Singapore Biennale 2022, 2022)
+- [Interference Studies](https://ongkianpeng.art/works/interference-studies/): A kinetic water installation inspired by Ma Yuan's 水圖 paintings. (Microcontroller, Solenoid Motors, Water, Light, Points Center for Contemporary Art, China, 2023)
 - [Accidental Utopia](https://ongkianpeng.art/works/accidental-utopia/): A speculative climate VR experience of a more-than-human future (VR, Machinima, Ars Electronica 2024, 2024)
 - [Fragmented Dreams](https://ongkianpeng.art/works/fragmented-dreams/): Fragmented Dreams is a VR artwork that explores the impacts of climate change by immersing viewers in an alternate reality (unreal game engine, 3D models, National Gallery Singapore, 2020)
 - [Too Far, Too Near](https://ongkianpeng.art/works/too-far-too-near/): Revisiting the causal relationship between humans and nature through the landscape of Greenland (President's Young Talents Award, 2015)
