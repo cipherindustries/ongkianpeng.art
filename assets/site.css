@@ -57,7 +57,15 @@ ul{padding:0;list-style:none}
 /* All type was scaled up 20% on 25 Dec 2026. */
 /* Home: the hexagram fills the first screen, so the works list heading sits just above the bottom edge. 275px = space above the hero, the gap below it and the heading row. align-content keeps the reading lined up with the hexagram as the area grows. */
 @media (min-width:761px){.hero{min-height:calc(100vh - 275px);min-height:calc(100svh - 275px);align-content:center}}
-.hexbox{grid-row:1;align-self:center;margin-bottom:-100px;justify-self:center;grid-column:1/span 5;width:65%;display:flex;flex-direction:column;align-items:center}
+/* Wide screens: the hexagram is centred both ways in the first screen (equal space above and below, the same 190px in all as before),
+   and the intro is lifted out of the grid to sit low in the last three columns, near the bottom of that screen */
+@media (min-width:761px){
+  .hero{padding:95px 0}
+  /* .hero .read so this wins over the plain .read rule further down; grid-column:auto so the box is measured on the whole page, not inside three columns */
+  .hero .read{position:absolute;grid-row:auto;grid-column:auto;left:calc(75% + 7.5px);width:calc(25% - 7.5px);bottom:24px}
+}
+/* The hexagram's lines sit in the middle of the screen; the changing-line marks (o x) hang outside them and are not counted. 27% is the size it had in its old five-column place. */
+.hexbox{grid-row:1;align-self:start;margin-bottom:0;justify-self:center;grid-column:1/-1;width:27%;display:flex;flex-direction:column;align-items:center}
 .lines{position:relative;width:72%;aspect-ratio:11/10.4;display:grid;grid-template-rows:1fr .88fr 1fr .88fr 1fr .88fr 1fr .88fr 1fr .88fr 1fr}
 .lines button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;margin:-6px 0;padding:6px 0}
 .lines button span{display:flex;justify-content:space-between;height:100%}
@@ -65,24 +73,35 @@ ul{padding:0;list-style:none}
 .lines button:hover span::before,.lines button:hover span::after,.lines button:focus-visible span::before,.lines button:focus-visible span::after{background:var(--bg)}
 .lines button.y span::before{width:100%}.lines button.y span::after{width:0}
 .lines button em{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-style:normal;font-size:15.6px;line-height:1;color:var(--fg)}
-/* changing-line note: shows beside the ○ or × while the line is hovered or focused */
+/* changing-line note: shows beside the o or x while the line is hovered or focused */
 .lines button em::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:190px;padding:4px 0;font-size:14.4px;line-height:18px;color:var(--fg);background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s}
 .lines button em:empty::after{display:none}
 .lines button:hover em::after,.lines button:focus-visible em::after{opacity:1}
 .lines button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.read{grid-row:1;grid-column:7/span 6;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
+/* The intro sits in the last three columns, in the row after the centred hexagram, in the size of the hover hint */
+.read{grid-row:2;grid-column:10/span 3;display:flex;flex-direction:column;justify-content:flex-start;gap:60px;position:relative;z-index:2}
+.read .frame{max-width:none;font-size:13.2px;line-height:18px}
 #h-change:empty{display:none}
 #h-read,#h-change{line-height:21.6px}
 #h-change{margin-top:-8px}
 .frame{margin-top:20px;max-width:88%;display:flex;flex-direction:column;gap:12px;font-size:27px;line-height:37.2px}
 .rtop{display:flex;flex-direction:column;gap:8px}
-.rbot{display:flex;flex-direction:column;justify-content:flex-end;gap:16px;margin-bottom:-100px;width:fit-content;max-width:100%}
-.hexnote{width:0;min-width:100%;line-height:18px}
+.rbot{display:flex;flex-direction:column;justify-content:flex-end;gap:16px;margin-bottom:-100px;width:100%}
+/* The hint that follows the red pointer over the hexagram (under it on touch screens). White; the difference blend turns it black where the page is light, so it never disappears. */
+.hexhint{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;color:#fff;mix-blend-mode:difference;font-size:13.2px;line-height:16px;opacity:0;transition:opacity .15s}
+.hexhint.on{opacity:1}
+/* Over a changing line the hint adds what its o or x means */
+.hexhint-sub{display:block;width:240px;margin-top:6px;white-space:normal;line-height:18px}
+.hexhint-sub[hidden]{display:none}
+/* On the home page with a pointer, that explanation rides with the hint, so the note beside the mark is not shown twice */
+@media (hover:hover){.hexwrap .lines button em::after{display:none}}
+@media (hover:none){.hexhint{position:static;display:block;margin-top:12px;opacity:1;white-space:normal;color:var(--mu);mix-blend-mode:normal}}
 .hexlbl{width:72%;margin-top:24px;color:var(--mu);text-transform:none;letter-spacing:0;transition:color .3s}
 /* The hexagram's name sits above the hexagram, its label below */
-.hname.hname-l{width:72%;margin:0 0 20px;font-size:14.4px;line-height:19.2px;letter-spacing:.08em;text-transform:uppercase}
+.hname.hname-l{width:72%;margin:0 0 20px;font-size:14.4px;line-height:19.2px;letter-spacing:.08em;text-transform:uppercase;font-weight:300}
 .hname.hname-l .zh{font-size:.92em}
-.rtop>.frame:first-child{margin-top:0}
+/* The intro's first line lines up with the top of the hexagram's name on the left (its larger type has more space above the capitals) */
+.rtop>.frame:first-child{margin-top:1px}
 /* Work page facts: the details in the header's right-hand columns, then the enquiry link */
 .facts{grid-column:9/span 4;display:flex;flex-direction:column;gap:24px;align-self:end}
 .facts dl{margin:0;display:flex;flex-direction:column;gap:12px}
@@ -231,7 +250,8 @@ ul{padding:0;list-style:none}
   .nav{justify-content:flex-start;gap:20px}
   .hero{margin-top:20px;padding:40px 0}
   .rbot{margin-bottom:0}
-  .hexbox,.read{grid-row:auto}.hexbox{margin-bottom:0}
+  .hexbox,.read{grid-row:auto}.hexbox{margin-bottom:0;width:65%}
+  .rtop>.frame:first-child{margin-top:0}
   .lines button em{left:calc(100% + 6px)}
   .num{font-size:57.6px;line-height:48px}.hname{font-size:33.6px;line-height:38.4px}
   .row{grid-template-columns:44px 88px minmax(0,1fr)}.row .c1{grid-column:1!important;flex-direction:column;align-items:flex-start;gap:6px}
@@ -247,37 +267,44 @@ ul{padding:0;list-style:none}
 .stack{display:flex;flex-direction:column;gap:12px}
 /* Field view: opened by clicking the home hexagram. Black, with white lines and type. */
 html.fopen,html.fopen body{overflow:hidden}
-.field{position:fixed;inset:0;z-index:100;background:#000;color:#fff;--fg:#fff;--bg:#000;--mu:rgba(255,255,255,.62);--ru:rgba(255,255,255,.25);overflow:hidden}
+.field{position:fixed;inset:0;z-index:100;--fg:#fff;--bg:#000;--fgr:255,255,255;--mu:rgba(var(--fgr),.62);--ru:rgba(var(--fgr),.25);background:var(--bg);color:var(--fg);overflow:hidden}
+/* The field of works follows the home page's tone: a cast that makes the page light makes the field light too */
+body:not(.dark) .field{--fg:#000;--bg:#fff;--fgr:0,0,0}
 .field[hidden]{display:none}
 .fsvg{position:absolute;inset:0;display:block}
-.fgrid .spoke{stroke:rgba(255,255,255,.55);stroke-width:1}
+.fgrid .spoke{stroke:rgba(var(--fgr),.55);stroke-width:1;stroke-dasharray:4 4}
 .fsvg text{font-family:Geist,system-ui,-apple-system,sans-serif}
-.qlbl{fill:#fff;font-size:18px;letter-spacing:.06em;font-weight:600}
-.qsub{fill:rgba(255,255,255,.62);font-size:13.2px}
+.qlbl{fill:var(--fg);font-size:18px;letter-spacing:.06em;font-weight:600}
+.qsub{fill:rgba(var(--fgr),.62);font-size:13.2px}
 .fnear line{stroke:#ff2b1f;stroke-width:1.4}
-.farcs path{fill:none;stroke:#fff;stroke-width:1;stroke-opacity:.7;pointer-events:none}
-.fcast{position:absolute;top:84px;right:24px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 22px/1 Geist,"PingFang TC","Hiragino Sans","Noto Sans TC",system-ui,sans-serif;cursor:pointer}
-.fcast:hover,.fcast:focus-visible{background:#fff;color:#000;outline:none}
+.farcs path{fill:none;stroke:var(--fg);stroke-width:1;stroke-opacity:.7;pointer-events:none}
+.fcast{position:absolute;top:84px;right:24px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--fg);background:none;color:var(--fg);font:300 22px/1 Geist,"PingFang TC","Hiragino Sans","Noto Sans TC",system-ui,sans-serif;cursor:pointer}
+.fcast:hover,.fcast:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+/* On rollover the cast button says what it does, just to its left */
+.fcast::before{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:400 14.4px/19.2px Geist,system-ui,sans-serif;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .15s}
+.fcast:hover::before,.fcast:focus-visible::before{opacity:1}
 .fw{cursor:pointer}
-.fw circle{fill:#fff}
-.fw text{fill:#fff;font-size:15px;font-weight:200}
+.fw circle{fill:var(--fg)}
+.fw text{fill:var(--fg);font-size:15px;font-weight:200}
 .fw:hover text,.fw:focus text,.fw.on text{font-weight:400}
 .fw.on text{font-style:italic}
-.fw rect{fill:#000;stroke:#fff;stroke-width:1;pointer-events:all}.fw.on rect{stroke:#ff2b1f}
-.fw:focus{outline:none}.fw:focus-visible circle{stroke:#fff;stroke-width:6;stroke-opacity:.35}
+.fw rect{fill:var(--bg);stroke:var(--fg);stroke-width:1;pointer-events:all}.fw.on rect{stroke:#ff2b1f}
+.fw:focus{outline:none}.fw:focus-visible circle{stroke:var(--fg);stroke-width:6;stroke-opacity:.35}
 .fhex{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fhex .lines{width:100%}
 .fname{margin:0;font-size:14.4px;line-height:18px;letter-spacing:.06em;text-transform:uppercase;text-align:center;white-space:nowrap}
-.fclose{position:absolute;top:24px;right:24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #fff;background:none;color:#fff;font:300 30px/1 Geist,system-ui,sans-serif;cursor:pointer;padding:0}
-.fclose:hover,.fclose:focus-visible{background:#fff;color:#000;outline:none}
-.fnote{position:absolute;left:24px;bottom:24px;max-width:340px;margin:0;font-size:14.4px;line-height:19.2px;color:rgba(255,255,255,.62)}
-.ftip{position:absolute;width:260px;padding:20px 14px;border:1px solid #fff;border-radius:6px;background:#000;pointer-events:none;z-index:2}
+.fclose{position:absolute;top:24px;right:24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--fg);background:none;color:var(--fg);font:300 30px/1 Geist,system-ui,sans-serif;cursor:pointer;padding:0}
+.fclose:hover,.fclose:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.fnote{position:absolute;left:24px;bottom:24px;max-width:340px;margin:0;font-size:14.4px;line-height:19.2px;font-weight:300;color:var(--fg)}
+/* The hexagram's reading, bottom right, as wide as the page's last three columns, in the same type as the note on the left */
+.freading{position:absolute;right:clamp(20px,3vw,56px);bottom:24px;width:calc((100vw - 2 * clamp(20px,3vw,56px) - 110px) / 4 + 20px);margin:0;font-size:14.4px;line-height:19.2px;font-weight:300;color:var(--fg)}
+.ftip{position:absolute;width:260px;padding:20px 14px;border:1px solid var(--fg);border-radius:6px;background:var(--bg);pointer-events:none;z-index:2}
 .ftip[hidden]{display:none}
 .ftip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:40px}
 .ftip img[hidden]{display:none}
 .ftip p{margin:0;font-size:15.6px;line-height:21.6px}
 /* Home hexagram: a circle with a plus as the pointer, drawn in CSS as inline SVG: red strokes, no fill, zoom-in as fallback. */
 #hex button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ff2b1f' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M16 9v14M9 16h14'/%3E%3C/g%3E%3C/svg%3E") 16 16,zoom-in}
-@media (max-width:760px){.fw text{font-size:13px}.qlbl{font-size:15px}.qsub{display:none}.fnote{right:24px;max-width:none}}
+@media (max-width:760px){.fw text{font-size:13px}.qlbl{font-size:15px}.qsub{display:none}.fnote{right:24px;max-width:none}.freading{display:none}}
 .field .lines button:hover span::before,.field .lines button:hover span::after,.field .lines button:focus-visible span::before,.field .lines button:focus-visible span::after{background:var(--fg)}
 .field .lines button:hover span,.field .lines button:focus-visible span{opacity:.55}

@@ -6,10 +6,12 @@
   var buttons = Array.prototype.slice.call(root.querySelectorAll('button')).reverse(); // bottom line first
   var v = buttons.map(function (b) { var c = b.getAttribute('data-c') === '1'; return b.classList.contains('y') ? (c ? 9 : 7) : (c ? 6 : 8); });
   var $ = function (id) { return document.getElementById(id); };
-  // Each tap steps a line through four states: yin, yang, old yang (○, changing), old yin (×, changing), then yin again.
+  // Each tap steps a line through four states: yin, yang, old yang (o, changing), old yin (x, changing), then yin again.
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
   var NEXT = { 8: 7, 7: 9, 9: 6, 6: 8 };
   var NAME = { 8: 'yin', 7: 'yang', 9: 'changing yang', 6: 'changing yin' };
+  // What the marks on a changing line mean, shown when the line is hovered
+  var TIP = { 9: 'o Old yang, a changing line. It is yang now and turns to yin in the hexagram it leads to.', 6: 'x Old yin, a changing line. It is yin now and turns to yang in the hexagram it leads to.' };
   function draw() {
     var bits = v.map(function (x) { return x === 7 || x === 9 ? 1 : 0; });
     var h = Y.hexagramOf(bits);
@@ -20,14 +22,14 @@
     try { sessionStorage.setItem('yi-tone', light ? 'light' : 'dark'); } catch (e) {}
     buttons.forEach(function (b, i) {
       b.classList.toggle('y', bits[i] === 1);
-      var tip = v[i] === 9 ? 'Old yang. A changing line: it turns to yin in the hexagram it leads to.' : v[i] === 6 ? 'Old yin. A changing line: it turns to yang in the hexagram it leads to.' : '';
+      var tip = TIP[v[i]] || '';
       var em = b.querySelector('em');
-      em.textContent = v[i] === 9 ? '○' : v[i] === 6 ? '×' : '';
+      em.textContent = v[i] === 9 ? 'o' : v[i] === 6 ? 'x' : '';
       em.setAttribute('data-tip', tip);
       b.setAttribute('aria-label', 'Line ' + (i + 1) + '. ' + (tip || cap(NAME[v[i]]) + '.') + ' Opens the field of works.');
     });
     $('h-num').textContent = h.number; $('h-zh').textContent = h.zh; $('h-name').textContent = h.name;
-    ['h-zh', 'h-name'].forEach(function (id) { $(id).style.fontWeight = weight; });
+    // The hexagram's name stays Light 300 whatever the cast (its weight no longer follows the yang count)
     $('h-count').textContent = yang;
     if ($('h-read')) $('h-read').textContent = h.pinyin + ', ' + h.reading + '. ' + Y.TRIGRAMS[h.upper].image + ' above, ' + Y.TRIGRAMS[h.lower].image + ' below.';
     var changing = v.map(function (x, i) { return x === 6 || x === 9 ? i : -1; }).filter(function (i) { return i >= 0; });
@@ -39,7 +41,7 @@
     if (foot) foot.textContent = reading;
     try { sessionStorage.setItem('yi-foot', reading); } catch (e) {}
     var best = 0, bestD = 99;
-    // Closest work: a different line counts 2, a changing line that differs (○ or × here but not there, or the other way) counts 1.
+    // Closest work: a different line counts 2, a changing line that differs (o or x here but not there, or the other way) counts 1.
     // So a work with the same hexagram and the same changing lines wins, then the same hexagram with other changing lines.
     data.forEach(function (w, i) {
       var wc = w.ch || [];
@@ -47,7 +49,7 @@
       if (d < bestD) { bestD = d; best = i; }
     });
     var near = $('h-near');
-    if (data.length) {
+    if (near && data.length) {
       near.href = data[best].url; near.textContent = 'Closest work: ' + data[best].title;
     }
     Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r, i) { r.classList.toggle('near', i === best); });
@@ -82,8 +84,9 @@
       el.className = 'field'; el.id = 'field'; el.hidden = true;
       el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Field of works');
       el.innerHTML = '<button type="button" class="fclose" aria-label="Close">×</button>' +
-        '<button type="button" class="fcast" aria-label="Cast with three coins" lang="zh-Hant">卜</button>' +
+        '<button type="button" class="fcast" aria-label="Cast a new hexagram with three coins" data-tip="Cast new hexagram" lang="zh-Hant">卜</button>' +
         '<p class="fnote">Each work sits nearer the questions it answers yang. A line in transition pulls half way. Tap a line of the hexagram to change it.</p>' +
+        '<p class="freading" aria-live="polite"></p>' +
         '<div class="fhex"><div class="lines flines"></div><p class="fname"></p></div><div class="ftip" hidden><img alt=""><p></p></div>';
       svg = mk('svg', { 'class': 'fsvg', 'aria-hidden': 'true' });
       el.insertBefore(svg, el.firstChild);
@@ -272,11 +275,14 @@
       if (!bits) return;
       fbtns.forEach(function (b, i) {
         b.classList.toggle('y', bits[i] === 1);
-        b.querySelector('em').textContent = v[i] === 9 ? '○' : v[i] === 6 ? '×' : '';
+        var fe = b.querySelector('em'); fe.textContent = v[i] === 9 ? 'o' : v[i] === 6 ? 'x' : ''; fe.setAttribute('data-tip', TIP[v[i]] || '');
         b.setAttribute('aria-label', 'Line ' + (i + 1) + ', ' + (Q[i] ? Q[i].label : '') + '. ' + cap(NAME[v[i]]) + '. Tap for ' + NAME[NEXT[v[i]]] + '.');
       });
       var h = Y.hexagramOf(bits);
       nameEl.textContent = h.number + ' ' + h.zh + ' ' + h.name;
+      // The reading of the cast, bottom right, as in the page footer
+      var rd = el.querySelector('.freading'), chg = v.map(function (x, i) { return x === 6 || x === 9 ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (rd) rd.textContent = Y.footReading(bits, chg);
       if (open) layout();
     }
     function show() {
@@ -297,10 +303,40 @@
   buttons.forEach(function (b) {
     b.addEventListener('click', function () { field.show(); });
   });
+  // A hint beside the red pointer while it is over the hexagram. Touch screens have no pointer, so there it shows under the hexagram.
+  (function () {
+    var wrap = root.parentNode, hint = document.createElement('span');
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    hint.className = 'hexhint'; hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = touch ? 'Tap the hexagram to open the field of works' : 'Open the field of works';
+    wrap.appendChild(hint);
+    if (touch) return;
+    var hintMain = document.createElement('span'), hintSub = document.createElement('span');
+    hintMain.textContent = hint.textContent; hint.textContent = ''; hintSub.className = 'hexhint-sub';
+    hint.appendChild(hintMain); hint.appendChild(hintSub);
+    root.addEventListener('mousemove', function (e) {
+      var r = wrap.getBoundingClientRect();
+      var lb = e.target.closest && e.target.closest('button'), em = lb && lb.querySelector('em');
+      var why = em ? em.getAttribute('data-tip') || '' : '';
+      hintSub.textContent = why; hintSub.hidden = !why;
+      hint.style.left = (e.clientX - r.left + 22) + 'px'; hint.style.top = (e.clientY - r.top - 8) + 'px';
+      hint.classList.add('on');
+    });
+    root.addEventListener('mouseleave', function () { hint.classList.remove('on'); });
+  })();
   function cast() {
     v = v.map(function () { var s = 0; for (var j = 0; j < 3; j++) s += Math.random() < 0.5 ? 2 : 3; return s; });
     draw();
   }
-  $('h-cast').addEventListener('click', cast);
+  if ($('h-cast')) $('h-cast').addEventListener('click', cast);
+  // Every visit casts a fresh hexagram, never the same one as the last visit on this browser.
+  var last = null;
+  try { last = localStorage.getItem('yi-last'); } catch (e) {}
+  var num = function () { return String(Y.hexagramOf(v.map(function (x) { return x === 7 || x === 9 ? 1 : 0; })).number); };
+  for (var k = 0; k < 20; k++) {
+    v = v.map(function () { var s = 0; for (var j = 0; j < 3; j++) s += Math.random() < 0.5 ? 2 : 3; return s; });
+    if (num() !== last) break;
+  }
+  try { localStorage.setItem('yi-last', num()); } catch (e) {}
   draw();
 })();
