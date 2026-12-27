@@ -80,7 +80,8 @@ ul{padding:0;list-style:none}
 .lines button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
 /* The intro sits in the last three columns, in the row after the centred hexagram, in the size of the hover hint */
 .read{grid-row:2;grid-column:10/span 3;display:flex;flex-direction:column;justify-content:flex-start;gap:60px;position:relative;z-index:2}
-.read .frame{max-width:none;font-size:13.2px;line-height:18px}
+/* max-width 28em: about 11 words a line of this text at this size (its words average 5 letters and a space), so wide screens don't stretch the lines */
+.read .frame{max-width:28em;font-size:13.2px;line-height:18px}
 #h-change:empty{display:none}
 #h-read,#h-change{line-height:21.6px}
 #h-change{margin-top:-8px}
@@ -126,7 +127,8 @@ ul{padding:0;list-style:none}
 .row .th{grid-column:3/span 2;display:block;aspect-ratio:16/9;background:var(--hl);overflow:hidden}
 .row .th img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
 .row:hover .th img,.row:focus-visible .th img{filter:none}
-.row .c2{grid-column:5/span 4;font-weight:300;font-size:36px;line-height:40.8px;letter-spacing:-.02em;color:var(--fg)}
+/* Work titles in the list: the same size as the menu (23.4px) */
+.row .c2{grid-column:5/span 4;font-weight:300;font-size:23.4px;line-height:31.2px;letter-spacing:-.01em;color:var(--fg)}
 .row .c3{grid-column:9/span 2;color:var(--mu)}
 .row .c4{grid-column:11/span 2;text-align:right;color:var(--mu)}
 
@@ -251,6 +253,8 @@ ul{padding:0;list-style:none}
   .hero{margin-top:20px;padding:40px 0}
   .rbot{margin-bottom:0}
   .hexbox,.read{grid-row:auto}.hexbox{margin-bottom:0;width:65%}
+  /* Phones: the intro in the same size as the menu's links */
+  .read .frame{font-size:26.4px;line-height:31.2px;max-width:none}
   .rtop>.frame:first-child{margin-top:0}
   .lines button em{left:calc(100% + 6px)}
   .num{font-size:57.6px;line-height:48px}.hname{font-size:33.6px;line-height:38.4px}
