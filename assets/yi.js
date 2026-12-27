@@ -29,12 +29,12 @@
     $('h-num').textContent = h.number; $('h-zh').textContent = h.zh; $('h-name').textContent = h.name;
     ['h-zh', 'h-name'].forEach(function (id) { $(id).style.fontWeight = weight; });
     $('h-count').textContent = yang;
-    $('h-read').textContent = h.pinyin + ', ' + h.reading + '. ' + Y.TRIGRAMS[h.upper].image + ' above, ' + Y.TRIGRAMS[h.lower].image + ' below.';
+    if ($('h-read')) $('h-read').textContent = h.pinyin + ', ' + h.reading + '. ' + Y.TRIGRAMS[h.upper].image + ' above, ' + Y.TRIGRAMS[h.lower].image + ' below.';
     var changing = v.map(function (x, i) { return x === 6 || x === 9 ? i : -1; }).filter(function (i) { return i >= 0; });
     if (changing.length) {
       var r = Y.hexagramOf(bits.map(function (b, i) { return changing.indexOf(i) >= 0 ? 1 - b : b; }));
-      $('h-change').textContent = 'Changing lines lead to hexagram ' + r.number + ', ' + r.name + '.';
-    } else $('h-change').textContent = '';
+      if ($('h-change')) $('h-change').textContent = 'Changing lines lead to hexagram ' + r.number + ', ' + r.name + '.';
+    } else if ($('h-change')) $('h-change').textContent = '';
     var foot = $('yi-foot'), reading = Y.footReading(bits, changing);
     if (foot) foot.textContent = reading;
     try { sessionStorage.setItem('yi-foot', reading); } catch (e) {}

@@ -7,6 +7,12 @@
   var status = document.getElementById('cstatus');
   var btn = form.querySelector('button[type=submit]');
   var endpoint = form.dataset.endpoint;
+  // From a work's "Enquire about this work" link: start the message with the work's title.
+  try {
+    var about = new URLSearchParams(location.search).get('work');
+    var msg = form.querySelector('[name=message]');
+    if (about && msg && !msg.value) msg.value = 'I would like to ask about ' + about.slice(0, 120) + '.\n\n';
+  } catch (e) {}
   var key = form.dataset.key;
   var to = '';
   try { to = atob(form.dataset.to || '').split('').reverse().join(''); } catch (e) {}
